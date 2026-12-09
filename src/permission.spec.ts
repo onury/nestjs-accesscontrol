@@ -50,6 +50,17 @@ describe('filterByPermission', () => {
     expect(rec).toEqual(record());
     expect(out.profile).not.toBe(rec.profile);
   });
+
+  it('keeps a key that is not an identifier under a wildcard grant', () => {
+    const ac = new AccessControl();
+    ac.grant('user').readAny('product', ['*', '!items[*].brand']);
+    ac.lock();
+    const rec = { 'prop/1': 1, items: [{ brand: 'Apple', model: 'iPhone' }] };
+    expect(filterByPermission(ac.can('user').readAny('product'), rec)).toEqual({
+      'prop/1': 1,
+      items: [{ model: 'iPhone' }]
+    });
+  });
 });
 
 describe('assertOwner', () => {

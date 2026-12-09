@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](http://semver.org).
 
+## Unreleased
+
+### Fixed
+- Requires accesscontrol 3.1.4 or later (peer range `^3.1.4`). Before 3.1.4, `@FilterResponse()`, `filterByPermission()` and `request.permission.filter()` threw `Invalid glob notation` when a grant's attributes had a wildcard (e.g. `['*', '!items[*].brand']`) and the record had a key that is not a valid identifier (e.g. `'prop/1'`). The range also brings in accesscontrol 3.1.3's fix for a reused query resolving the wrong check ([GHSA-77mj-gj9q-wrg9](https://github.com/onury/accesscontrol/security/advisories/GHSA-77mj-gj9q-wrg9)). Update both: `npm install nestjs-accesscontrol@latest accesscontrol@latest`.
+
 ## 1.0.3 (2026-11-15)
 
 ### Fixed
